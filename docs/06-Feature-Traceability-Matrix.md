@@ -174,7 +174,7 @@
 | SEC-011 | Protection against unauthorised automation (prompt-injection defence, allow-lists, rate limits) | P0 | app/src/core + app/src/data/crypto | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
 | SEC-012 | Safe recovery after errors (crash-safe writes, plan resumption, backup restore) | P1 | app/src/core + app/src/data/crypto | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
 | SEC-013 | Reliable synchronisation (idempotent, retry, no data loss) | P1 | app/src/core + app/src/data/crypto | Day 10 (2026-12-06) | — | **NOT STARTED** |  |
-| PLT-001 | Installable PWA (manifest, service worker, HTTPS) on Android Chrome | P0 | app/ + android/ | Day 1 (2026-11-27) | tests/pwa.test.mjs; browser: SW activated, 11 files cached | **IN PROGRESS** | Install on phone needs HTTPS hosting (Day 2) |
+| PLT-001 | Installable PWA (manifest, service worker, HTTPS) on Android Chrome | P0 | app/ + android/ | Day 1 (2026-11-27) | tests/pwa.test.mjs; live at https://sabamangtoo.github.io/ai-assistant/ (HTTPS, SW activated) | **IN PROGRESS** | Install on the phone not yet tested |
 | PLT-002 | Responsive UI for phone, tablet, desktop | P0 | app/ + android/ | Day 1 (2026-11-27) | Browser at 375px and desktop width: no horizontal overflow | **IN PROGRESS** | Shell only; 768px tablet not yet checked |
 | PLT-003 | Native Android companion app for capabilities browsers cannot provide | P1 | app/ + android/ | Day 8 (2026-12-04) | — | **NOT STARTED** |  |
 | PLT-004 | Windows support (PWA + optional local hub) | P0 | app/ + android/ | Day 14 (2026-12-10) | Owner opened it in Chrome 158 on Windows; capability report received | **IN PROGRESS** | Installing the app from Chrome not yet tested |
@@ -186,4 +186,4 @@
 | NOT-001 | Notification and scheduling system | P0 | app/src/core/scheduler + android/ | Day 5 (2026-12-01) | — | **NOT STARTED** |  |
 | UX-001 | No fake features: unavailable features shown as "Not available yet" with reason | P0 | app/src/ui | Day 1 (2026-11-27) | Manual review of Day 1 shell | **IN PROGRESS** | Only real controls; planned features labelled 'Not available yet' |
 | GOV-001 | Zero-cost: no paid dependency is mandatory | P0 | docs/ + repo | Day 1 (2026-11-27) | package.json: 0 dependencies | **IN PROGRESS** |  |
-| GOV-002 | Documentation, version control and backups maintained | P0 | docs/ + repo | Day 1 (2026-11-27) | Git repo + first commit | **IN PROGRESS** | No remote backup yet (GitHub on Day 2) |
+| GOV-002 | Documentation, version control and backups maintained | P0 | docs/ + repo | Day 1 (2026-11-27) | Git repo + first commit | **IN PROGRESS** | Backed up to GitHub; tests run on every upload |

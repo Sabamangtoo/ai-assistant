@@ -1,10 +1,10 @@
 {
   "DEV-013": { "status": "IMPLEMENTED", "test": "Doc review", "note": "Platform sections in doc 02 §3" },
-  "PLT-001": { "status": "IN PROGRESS", "test": "tests/pwa.test.mjs; browser: SW activated, 11 files cached", "note": "Install on phone needs HTTPS hosting (Day 2)" },
+  "PLT-001": { "status": "IN PROGRESS", "test": "tests/pwa.test.mjs; live at https://sabamangtoo.github.io/ai-assistant/ (HTTPS, SW activated)", "note": "Install on the phone not yet tested" },
   "PLT-002": { "status": "IN PROGRESS", "test": "Browser at 375px and desktop width: no horizontal overflow", "note": "Shell only; 768px tablet not yet checked" },
   "PLT-004": { "status": "IN PROGRESS", "test": "Owner opened it in Chrome 158 on Windows; capability report received", "note": "Installing the app from Chrome not yet tested" },
   "OFF-001": { "status": "IN PROGRESS", "test": "Server stopped → page reloads from service-worker cache", "note": "Shell offline works; no local data yet" },
   "UX-001": { "status": "IN PROGRESS", "test": "Manual review of Day 1 shell", "note": "Only real controls; planned features labelled 'Not available yet'" },
   "GOV-001": { "status": "IN PROGRESS", "test": "package.json: 0 dependencies", "note": "" },
-  "GOV-002": { "status": "IN PROGRESS", "test": "Git repo + first commit", "note": "No remote backup yet (GitHub on Day 2)" }
+  "GOV-002": { "status": "IN PROGRESS", "test": "Git repo + first commit", "note": "Backed up to GitHub; tests run on every upload" }
 }

@@ -36,7 +36,8 @@ Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED �
 5. Owner re-ran the check in Chrome: **WebGPU — no usable adapter.** In-browser AI is not possible on the PC.
 6. Phone details received: realme RMX2101, Android 11, Snapdragon 460, 6 GB RAM, ~6 GB storage free. Impact recorded in doc 02 §4.2.
 7. **Scope decision (owner, 27 Nov):** spoken languages for 10 Dec = English and Hindi. Urdu, Arabic and Punjabi speech are Phase 2, deferred and not dropped. Recorded in doc 01 §17.
-8. **Not tested:** the app on the phone, PWA install prompt, tablet width.
+8. **Hosting:** code uploaded to https://github.com/Sabamangtoo/ai-assistant. The first GitHub test run failed (the test command used a folder name, which older Node versions on GitHub do not accept). It was fixed to use a file pattern, and the second run passed tests and published the app. Checked live at https://sabamangtoo.github.io/ai-assistant/: HTTPS yes, service worker activated, manifest and icons load.
+9. **Not tested:** the app on the phone, PWA install prompt, tablet width.
 
 Problem found: the first owner visit failed with `ERR_CONNECTION_REFUSED` because the dev server had been stopped after the offline test. It was restarted. Lesson: the server only runs while it is started (`npm start`).
 
@@ -50,7 +51,7 @@ Problem found: the first owner visit failed with `ERR_CONNECTION_REFUSED` becaus
 ### Carried forward to Day 2
 
 - Owner actions: run Capability Check on the phone (after hosting); create a free GitHub account (if none); set Git name/email; free up phone storage before Day 8 (only ~6 GB free).
-- Publish to GitHub Pages → test install on Android (PLT-001).
+- Test install on Android from the GitHub Pages address (PLT-001); phone Capability Check report.
 - Check tablet width (PLT-002).
 - Verify **(verify)** items in doc 02 for providers used on Days 2–3 (Gemini free tier terms & CORS, Groq, OpenRouter).
 - Day 2 roadmap items: DATA-001, SEC-001..007.

@@ -51,9 +51,13 @@ All tests use Node's built-in test runner (`tests/` folder).
 | `npm run docs:trace` | Regenerates doc 06 from docs 01 + 05 + `docs/status.json` |
 | `npm run icons` | Regenerates the app icons in `app/icons/` |
 
+## Live app
+
+<https://sabamangtoo.github.io/ai-assistant/> — published automatically by GitHub Actions after every upload to `main`, but only if all tests pass.
+
 ## Opening it on your Android phone
 
-The phone cannot use `http://<your-PC-IP>:5173` for app features — browsers only allow microphone, offline mode and install on **HTTPS** or `localhost`. Day 2 plan: publish to **GitHub Pages** (free HTTPS). Until then, Chrome's USB port forwarding (`chrome://inspect` on the PC) can make the phone see the PC's `localhost`.
+The phone cannot use `http://<your-PC-IP>:5173` for app features — browsers only allow microphone, offline mode and install on **HTTPS** or `localhost`. Use the live HTTPS address above on the phone.
 
 ## Folder structure
 
