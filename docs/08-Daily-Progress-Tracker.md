@@ -1,0 +1,46 @@
+# 08 — Daily Progress Tracker
+
+Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED · BLOCKED · CARRIED FORWARD.
+
+---
+
+## Day 1 — 27 Nov 2026 (planned for 23 Nov)
+
+### Tasks
+
+| Task | Status | Evidence |
+|---|---|---|
+| T1 Requirements specification | IMPLEMENTED | doc 01: 170 requirements, all with ID/priority/platform/dependencies/acceptance/feasibility; `docs.test.mjs` checks IDs unique, 25 integrations present |
+| T2 Technical feasibility | IMPLEMENTED | doc 02: matrix, platform restrictions, hardware assessment, 25-integration table, hosting, not-feasible list. Quotas marked **(verify)** — not checked against live provider pages today |
+| T3 System architecture | IMPLEMENTED | doc 03 with 6 Mermaid diagrams (Mermaid rendering not checked — view in GitHub or VS Code with the recommended extension) |
+| T4 Technology stack | IMPLEMENTED | doc 04 |
+| T5 Environment inspection | TESTED | Commands actually run on the PC; results in doc 04 §1. Phone details still unknown |
+| T6 Project foundation | TESTED | Folders, README, `.env.example`, `.gitignore`, `package.json` (0 deps), tests, git repo |
+| T6 Minimal PWA, runs locally | TESTED | See test results below |
+| Roadmap, traceability, security plan, this tracker | IMPLEMENTED | docs 05, 06 (generated), 07, 08 |
+
+### Test results (actually run)
+
+1. `node --test tests/` → **20 tests, 20 passed, 0 failed** (capabilities 4, docs 7, pwa 5, server 4).
+2. Browser (Chromium in the Claude app, Windows PC), `http://localhost:5173`:
+   - Service worker state `activated`; cache `assistant-shell-v1` with 11 entries.
+   - Capability Check: 18 rows; 16 available; missing: Contact Picker, Web Share. 3 speech voices listed (all English on this PC).
+   - No console errors.
+   - 375 px mobile viewport: no horizontal overflow; navigation becomes a top bar.
+   - Offline: server stopped, page reloaded → app shell rendered from cache.
+3. **Not tested:** the owner's own Chrome/Edge, Android phone, PWA install prompt, tablet width.
+
+### Problems encountered
+
+- `sw.js` initially used `export` (not allowed in a classic service worker) — caught while writing; a test now parses `sw.js` as a classic script.
+- An over-strict test flagged the word "innerHTML" inside a comment — test fixed to look for real assignments.
+- Git has no global user name/email configured — first commit made with a neutral placeholder identity (see report).
+- The PC is a 2-core 2013 CPU with ~10 GB RAM: local AI will be small and slow (doc 02 §4).
+
+### Carried forward to Day 2
+
+- Owner actions: phone model + Android version; run Capability Check on phone; create free GitHub account (if none); set Git name/email.
+- Publish to GitHub Pages → test install on Android (PLT-001).
+- Check tablet width (PLT-002).
+- Verify **(verify)** items in doc 02 for providers used on Days 2–3 (Gemini free tier terms & CORS, Groq, OpenRouter).
+- Day 2 roadmap items: DATA-001, SEC-001..007.

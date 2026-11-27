@@ -1,0 +1,17 @@
+{
+  "name": "personal-ai-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first, privacy-first personal and business AI assistant (PWA + Android companion + Windows hub).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/",
+    "icons": "node scripts/gen-icons.mjs",
+    "docs:trace": "node scripts/gen-traceability.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

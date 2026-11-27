@@ -1,0 +1,31 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.local.*
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+android/app/build/
+android/.gradle/
+*.apk
+*.aab
+
+# Local AI models and large data
+models/
+*.gguf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
