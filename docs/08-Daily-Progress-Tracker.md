@@ -33,7 +33,10 @@ Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED �
    - 22 voices: 3 offline (English only), 19 online Google voices. Hindi is online-only; **no Urdu, Arabic or Punjabi voice** at all → doc 02 §4.1.
    - WebGPU API present. That check was too weak (the API can exist without a usable GPU), so a real adapter check was added. In the Claude browser pane it reports **no usable adapter**; the owner's Chrome still needs re-checking.
 4. Follow-up fix: Capability Check gained a WebGPU adapter test and a per-language voice table. `node --test tests/` → **24 passed, 0 failed**.
-5. **Not tested:** Android phone, PWA install prompt, tablet width.
+5. Owner re-ran the check in Chrome: **WebGPU — no usable adapter.** In-browser AI is not possible on the PC.
+6. Phone details received: realme RMX2101, Android 11, Snapdragon 460, 6 GB RAM, ~6 GB storage free. Impact recorded in doc 02 §4.2.
+7. **Scope decision (owner, 27 Nov):** spoken languages for 10 Dec = English and Hindi. Urdu, Arabic and Punjabi speech are Phase 2, deferred and not dropped. Recorded in doc 01 §17.
+8. **Not tested:** the app on the phone, PWA install prompt, tablet width.
 
 Problem found: the first owner visit failed with `ERR_CONNECTION_REFUSED` because the dev server had been stopped after the offline test. It was restarted. Lesson: the server only runs while it is started (`npm start`).
 
@@ -46,7 +49,7 @@ Problem found: the first owner visit failed with `ERR_CONNECTION_REFUSED` becaus
 
 ### Carried forward to Day 2
 
-- Owner actions: phone model + Android version; run Capability Check on phone; create free GitHub account (if none); set Git name/email.
+- Owner actions: run Capability Check on the phone (after hosting); create a free GitHub account (if none); set Git name/email; free up phone storage before Day 8 (only ~6 GB free).
 - Publish to GitHub Pages → test install on Android (PLT-001).
 - Check tablet width (PLT-002).
 - Verify **(verify)** items in doc 02 for providers used on Days 2–3 (Gemini free tier terms & CORS, Groq, OpenRouter).

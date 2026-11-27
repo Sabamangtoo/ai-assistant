@@ -81,9 +81,21 @@ Version 0.1 · 27 Nov 2026 · Codes (FF, FL, NA, EA, HW, NF) as defined in `01-C
 |---|---|---|
 | CPU | i5-4570T, 2C/4T, 2.9 GHz, AVX2 yes (Haswell) | llama.cpp runs; small models only |
 | RAM | ~10 GB | 1–3B Q4 models (~1–2.5 GB) OK; 7–8B Q4 (~5 GB) possible but very slow and leaves little room for browser |
-| GPU | Intel HD 4600 | Not useful for AI. Owner's Chrome 158 exposes the WebGPU API, but in the Claude browser pane on the same PC no GPU adapter is returned. Adapter check in owner's Chrome still to be run |
+| GPU | Intel HD 4600 | Not useful for AI. **Confirmed in owner's Chrome 158: WebGPU API present but no usable GPU adapter.** In-browser AI models (WebLLM) are not possible on this PC → offline AI on the PC only via Ollama in the hub |
 | Disk free | C: ~26 GB, D: ~29 GB | Store models on D: |
-| Phone | Unknown | Capability Check page (built today) will report WebGPU, voices, speech recognition, storage |
+
+### 4.2 Android phone (from owner's "About phone" screen, 27 Nov 2026)
+
+| Item | Value | Impact |
+|---|---|---|
+| Model | realme RMX2101, realme UI 2.0 | realme UI closes background apps aggressively → companion app will need "Allow auto-launch" and battery optimisation turned off for reminders and listening (Day 8) |
+| Android version | 11 (API 30) | Microphone foreground service allowed (Android 11 added the `microphone` type). Exact-alarm permission rules of Android 12+ do not apply. **Health Connect is not built in** (built in from Android 14) → must be installed from the Play Store; availability on Android 11 must be checked on Day 9 |
+| Processor | Qualcomm SDM460 (Snapdragon 460), 8 cores | Entry-level chip. Fine for the app; local AI models on the phone are not practical |
+| RAM | 6 GB | Enough for the PWA + companion app |
+| Storage | 128 GB total, **only ~6 GB free** | Biggest phone risk: little room for offline speech models (Vosk), app data and the browser's storage quota. Owner should free space before Day 8 |
+| WebGPU | Not yet measured | Chrome only enables WebGPU on Android 12+, so on Android 11 it is expected to be unavailable — to confirm with Capability Check once the app is hosted |
+
+**Conclusion for AI:** neither device can run AI models in the browser. Plan: free online AI services as the main source; Ollama on the PC as the offline fallback when the PC is on; when fully offline on the phone, the non-AI features (tasks, notes, habits, reminders, spoken replies) keep working.
 
 ### 4.1 Speech voices measured on the Windows PC (owner's Chrome 158, 27 Nov 2026)
 

@@ -18,7 +18,8 @@ Version 0.1 · 27 Nov 2026 · Every selected component is free. "Installed?" ref
 | Ollama / Docker | Not installed |
 | WSL | Command present, no Linux distribution installed |
 | GitHub CLI (`gh`) | Not installed |
-| Android phone | Model / Android version **unknown** — see "Information needed" in the Day 1 report |
+| Android phone | realme RMX2101, Android 11, Snapdragon 460, 6 GB RAM, ~6 GB free of 128 GB (details and impact in doc 02 §4.2) |
+| WebGPU (PC, owner's Chrome) | API present, **no usable GPU adapter** → WebLLM rejected for this PC |
 
 ## 2. Decisions
 

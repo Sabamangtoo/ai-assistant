@@ -62,8 +62,8 @@ Codes combine, e.g. `FL+NA` = feasible with limitations, needs the native Androi
 | VOI-008 | Voice activity detection (VAD): detect start/end of user speech | P1 | PWA, AND | — | End of utterance detected automatically after ≤1.2 s of silence; no clipping of the first word in 9/10 tests | FL |
 | VOI-009 | Adjustable voice speed and voice selection | P0 | PWA | VOI-010 | Settings show the device's available voices and a speed slider (0.5×–2×); changes apply to the next reply and persist after reload | FF |
 | VOI-010 | Speech generation (text-to-speech) | P0 | PWA, AND | — | Assistant replies are spoken using on-device voices; works offline where the device has offline voices | FF |
-| VOI-011 | Multilingual speech recognition | P1 | PWA, AND | VOI-004 | Recognition tested and results recorded for English, Urdu, Hindi, Arabic, Punjabi; Roman Urdu handled as English-script input | FL+HW |
-| VOI-012 | Multilingual speech generation (English, Urdu, Arabic, Hindi, Punjabi and others the device supports) | P1 | PWA, AND | VOI-010 | For each language, a test sentence is spoken by a matching voice, or the UI clearly reports "no voice installed for <language>" | FL+HW |
+| VOI-011 | Multilingual speech recognition | P1 | PWA, AND | VOI-004 | **Phase 1 (by 10 Dec):** recognition tested and results recorded for English and Hindi. **Phase 2 (deferred, see §17):** Urdu, Arabic, Punjabi. Roman Urdu handled as English-script input | FL+HW |
+| VOI-012 | Multilingual speech generation (English, Urdu, Arabic, Hindi, Punjabi and others the device supports) | P1 | PWA, AND | VOI-010 | **Phase 1:** English and Hindi test sentences spoken by a matching voice. **Phase 2 (deferred, see §17):** Urdu, Arabic, Punjabi. For any language without a voice, the UI clearly reports "no voice installed for <language>" | FL+HW |
 | VOI-013 | Automatic language detection and switching | P1 | PWA | VOI-011, AI-001 | Text replies come back in the language/script the user used (incl. Roman Urdu) in 9/10 tests; TTS voice switches to match | FL |
 | VOI-014 | Privacy-conscious microphone controls (mic is off by default; one-tap mute; per-feature consent) | P0 | ALL | SEC-005 | Mic is never opened without a user action or an explicitly enabled hands-free mode; mute button always reachable | FF |
 | VOI-015 | Visible microphone status indicator | P0 | ALL | VOI-014 | A clearly visible indicator shows Off / Listening / Processing / Speaking at all times when the mic is in use | FF |
@@ -309,5 +309,11 @@ All integration details (free option, API, auth, platforms, quotas, complexity, 
 | SEC | 13 |
 | Foundation (PLT, OFF, DATA, NOT, UX, GOV) | 7 + 1 + 1 + 1 + 1 + 2 |
 | **Total** | **170** |
+
+## 17. Change log (owner-approved scope changes)
+
+| Date | Change | Requirements | Approved by |
+|---|---|---|---|
+| 27 Nov 2026 | Spoken languages split into phases. Phase 1 (by 10 Dec): English and Hindi. Phase 2 (after the deadline, not dropped): Urdu, Arabic, Punjabi speech recognition and spoken replies. Reason: the PC has no Urdu, Arabic or Punjabi voices (doc 02 §4.1). Typed chat in any language, including Roman Urdu, stays in Phase 1 because it needs no voice | VOI-011, VOI-012, VOI-013 | Owner, in chat: "English and Hindi are fine for now, we can add more languages later." |
 
 The automated test `tests/docs.test.mjs` checks that every ID in this document appears in the traceability matrix, so no requirement can be lost silently.
