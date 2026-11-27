@@ -36,7 +36,7 @@ const CHECKS = [
     (w) => typeof w.navigator?.share === 'function', 'Sharing to other apps unavailable; links still work.'],
   ['wakeLock', 'Screen Wake Lock', ['VOI-002'],
     (w) => !!w.navigator?.wakeLock, 'Screen may sleep during hands-free use.'],
-  ['webGPU', 'WebGPU (in-browser AI models)', ['AI-002', 'AI-013'],
+  ['webGPU', 'WebGPU API present (adapter checked separately)', ['AI-002', 'AI-013'],
     (w) => !!w.navigator?.gpu, 'In-browser local AI models not possible on this device; use hub/online models.'],
   ['storageManager', 'Storage estimate / persistence', ['DATA-001', 'SEC-012'],
     (w) => !!w.navigator?.storage?.persist, 'Browser may clear data under storage pressure.'],
@@ -73,13 +73,60 @@ export function summarizeEnvironment(env) {
   };
 }
 
-/** Build a plain-text report the user can paste into a chat. */
-export function buildReport(env, voices = [], date = new Date()) {
+/**
+ * The WebGPU API can exist while no usable GPU adapter is available (common on older
+ * integrated graphics). Only an actual adapter makes in-browser AI models possible.
+ * @returns {Promise<{available: boolean, detail: string}>}
+ */
+export async function checkWebGPUAdapter(env, timeoutMs = 3000) {
+  const gpu = env.navigator?.gpu;
+  if (!gpu?.requestAdapter) return { available: false, detail: 'WebGPU API not present' };
+  try {
+    const adapter = await Promise.race([
+      gpu.requestAdapter(),
+      new Promise((resolve) => setTimeout(() => resolve('timeout'), timeoutMs)),
+    ]);
+    if (adapter === 'timeout') return { available: false, detail: 'Adapter request timed out' };
+    if (!adapter) return { available: false, detail: 'No GPU adapter (browser blocked or unsupported GPU)' };
+    const info = adapter.info || {};
+    const name = [info.vendor, info.architecture, info.device, info.description].filter(Boolean).join(' / ') || 'unknown GPU';
+    const fallback = adapter.isFallbackAdapter || info.isFallbackAdapter ? ', software fallback' : '';
+    const maxBuf = adapter.limits?.maxBufferSize ? `, maxBuffer ${Math.round(adapter.limits.maxBufferSize / 1048576)} MB` : '';
+    return { available: true, detail: `${name}${fallback}${maxBuf}` };
+  } catch (err) {
+    return { available: false, detail: `Adapter error: ${err?.message || err}` };
+  }
+}
+
+/** Languages the project must speak (VOI-012). Roman Urdu uses Latin script, so it has no voice of its own. */
+export const PROJECT_LANGUAGES = [
+  { code: 'en', label: 'English' },
+  { code: 'ur', label: 'Urdu' },
+  { code: 'pa', label: 'Punjabi' },
+  { code: 'ar', label: 'Arabic' },
+  { code: 'hi', label: 'Hindi' },
+];
+
+/** For each project language, list offline (localService) and online voice names. */
+export function voiceLanguageSummary(voices) {
+  return PROJECT_LANGUAGES.map(({ code, label }) => {
+    const match = voices.filter((v) => String(v.lang || '').toLowerCase().split(/[-_]/)[0] === code);
+    return {
+      code, label,
+      offline: match.filter((v) => v.localService).map((v) => v.name),
+      online: match.filter((v) => !v.localService).map((v) => v.name),
+    };
+  });
+}
+
+/** Build a plain-text report the user can paste into a chat. `extra` = additional lines. */
+export function buildReport(env, voices = [], date = new Date(), extra = []) {
   const caps = detectCapabilities(env);
   const lines = [
     `Assistant capability report — ${date.toISOString()}`,
     JSON.stringify(summarizeEnvironment(env)),
     ...caps.map((c) => `${c.available ? 'YES' : 'NO '}  ${c.label}`),
+    ...extra,
     `Voices (${voices.length}): ${voices.map((v) => `${v.name} [${v.lang}]${v.localService ? ' local' : ''}`).join('; ')}`,
   ];
   return lines.join('\n');

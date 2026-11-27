@@ -81,9 +81,26 @@ Version 0.1 · 27 Nov 2026 · Codes (FF, FL, NA, EA, HW, NF) as defined in `01-C
 |---|---|---|
 | CPU | i5-4570T, 2C/4T, 2.9 GHz, AVX2 yes (Haswell) | llama.cpp runs; small models only |
 | RAM | ~10 GB | 1–3B Q4 models (~1–2.5 GB) OK; 7–8B Q4 (~5 GB) possible but very slow and leaves little room for browser |
-| GPU | Intel HD 4600 | Not useful for AI; no WebGPU AI in browser on this PC (to confirm) |
+| GPU | Intel HD 4600 | Not useful for AI. Owner's Chrome 158 exposes the WebGPU API, but in the Claude browser pane on the same PC no GPU adapter is returned. Adapter check in owner's Chrome still to be run |
 | Disk free | C: ~26 GB, D: ~29 GB | Store models on D: |
 | Phone | Unknown | Capability Check page (built today) will report WebGPU, voices, speech recognition, storage |
+
+### 4.1 Speech voices measured on the Windows PC (owner's Chrome 158, 27 Nov 2026)
+
+| Language | Offline voices | Online voices (need internet) |
+|---|---|---|
+| English | Microsoft David, Mark, Zira | Google US English, Google UK English Female/Male |
+| Hindi | none | Google हिन्दी |
+| Urdu | **none** | **none** |
+| Arabic | **none** | **none** |
+| Punjabi | **none** | **none** |
+
+Impact on VOI-012: on this PC, spoken replies in Urdu, Arabic and Punjabi are **not possible with the current voices**. Options to test on Day 4:
+1. Install extra Windows speech voices (Settings → Time & Language → Speech / Language). Which languages Windows 10 offers must be checked on the PC.
+2. Android phones usually have Google Text-to-Speech with more languages — check the phone's Capability Check.
+3. Offline open-source TTS in the hub (e.g. Piper, MIT — check which Urdu/Arabic/Punjabi voices exist).
+4. Roman Urdu text: read with the Hindi voice (needs transliteration) or the English voice (poor accent). Quality must be judged by the owner.
+Until one of these works, the app must say "No voice installed for <language>" (VOI-012 acceptance criterion), never fail silently.
 
 **Decision:** Online free tiers are primary for quality; local small model is the offline/privacy fallback. Measure real tokens/second on Day 3 before promising any local feature.
 

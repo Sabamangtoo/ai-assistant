@@ -1,7 +1,7 @@
 // Views for the Day 1 shell. Every control here performs a real action.
 // Elements are built with h() (textContent, never innerHTML) so device data cannot inject markup.
 import { APP_CONFIG } from '../../config/app-config.js';
-import { detectCapabilities, buildReport } from '../core/capabilities.js';
+import { detectCapabilities, buildReport, checkWebGPUAdapter, voiceLanguageSummary } from '../core/capabilities.js';
 
 /** Tiny element builder: h('p', {class:'x'}, 'text', childEl) */
 export function h(tag, attrs = {}, ...children) {
@@ -66,14 +66,24 @@ async function capabilities(root) {
   );
 
   const voiceList = h('ul', { class: 'voices' }, h('li', {}, 'Loading voices…'));
+  const langTable = h('div', { class: 'table-wrap' });
+  const gpuMsg = h('p', {}, 'Checking for a usable GPU adapter…');
 
   root.append(
     h('h1', {}, 'Capability Check'),
     h('p', { class: 'lead' }, `${yes} of ${caps.length} browser features available on this device.`),
     h('section', { class: 'card' }, h('div', { class: 'table-wrap' }, table)),
     h('section', { class: 'card' },
-      h('h2', {}, 'Speech voices on this device'),
-      h('p', { class: 'hint' }, 'Needed for multilingual spoken replies (VOI-012). "local" = works offline.'),
+      h('h2', {}, 'In-browser AI (WebGPU adapter)'),
+      h('p', { class: 'hint' }, 'The API being present is not enough — a real GPU adapter is needed to run AI models in the browser (AI-002, AI-013).'),
+      gpuMsg),
+    h('section', { class: 'card' },
+      h('h2', {}, 'Spoken-reply voices for the project languages'),
+      h('p', { class: 'hint' }, 'Needed for multilingual spoken replies (VOI-012). Offline = works without internet.'),
+      langTable),
+    h('section', { class: 'card' },
+      h('h2', {}, 'All speech voices on this device'),
+      h('p', { class: 'hint' }, '"local" = works offline.'),
       voiceList),
     h('section', { class: 'card' },
       h('h2', {}, 'Storage and offline'),
@@ -94,11 +104,24 @@ async function capabilities(root) {
       } }, 'Copy report'), ' ', copyMsg),
   );
 
-  const voices = await loadVoices();
+  const [voices, gpu] = await Promise.all([loadVoices(), checkWebGPUAdapter(window)]);
   voiceList.replaceChildren(...(voices.length
     ? voices.map((v) => h('li', {}, `${v.name} — ${v.lang}${v.localService ? ' (local)' : ''}`))
     : [h('li', {}, 'No voices reported by this browser.')]));
-  reportBox.value = buildReport(window, voices);
+  gpuMsg.replaceChildren(
+    h('span', { class: `pill ${gpu.available ? 'ok' : 'warn'}` }, gpu.available ? 'Adapter found' : 'No usable adapter'), ' ', gpu.detail);
+  const langs = voiceLanguageSummary(voices);
+  langTable.replaceChildren(h('table', {},
+    h('thead', {}, h('tr', {}, h('th', {}, 'Language'), h('th', {}, 'Offline voice'), h('th', {}, 'Online voice'))),
+    h('tbody', {}, langs.map((l) => h('tr', {},
+      h('td', {}, l.label),
+      h('td', {}, h('span', { class: `pill ${l.offline.length ? 'ok' : 'warn'}` }, l.offline.length ? l.offline.join(', ') : 'None')),
+      h('td', {}, h('span', { class: `pill ${l.online.length ? 'ok' : 'warn'}` }, l.online.length ? l.online.join(', ') : 'None')),
+    )))));
+  reportBox.value = buildReport(window, voices, new Date(), [
+    `${gpu.available ? 'YES' : 'NO '}  WebGPU adapter: ${gpu.detail}`,
+    ...langs.map((l) => `Voice ${l.label}: offline=${l.offline.length} online=${l.online.length}`),
+  ]);
 
   if (navigator.serviceWorker) {
     const reg = await navigator.serviceWorker.getRegistration();

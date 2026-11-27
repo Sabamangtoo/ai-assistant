@@ -28,7 +28,14 @@ Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED �
    - No console errors.
    - 375 px mobile viewport: no horizontal overflow; navigation becomes a top bar.
    - Offline: server stopped, page reloaded → app shell rendered from cache.
-3. **Not tested:** the owner's own Chrome/Edge, Android phone, PWA install prompt, tablet width.
+3. **Owner's own Chrome 158 on the Windows PC** (report pasted by owner, 27 Nov 09:49 UTC):
+   - App loads from `localhost:5173`; 17 of 18 features available (Contact Picker missing, as expected on desktop).
+   - 22 voices: 3 offline (English only), 19 online Google voices. Hindi is online-only; **no Urdu, Arabic or Punjabi voice** at all → doc 02 §4.1.
+   - WebGPU API present. That check was too weak (the API can exist without a usable GPU), so a real adapter check was added. In the Claude browser pane it reports **no usable adapter**; the owner's Chrome still needs re-checking.
+4. Follow-up fix: Capability Check gained a WebGPU adapter test and a per-language voice table. `node --test tests/` → **24 passed, 0 failed**.
+5. **Not tested:** Android phone, PWA install prompt, tablet width.
+
+Problem found: the first owner visit failed with `ERR_CONNECTION_REFUSED` because the dev server had been stopped after the offline test. It was restarted. Lesson: the server only runs while it is started (`npm start`).
 
 ### Problems encountered
 

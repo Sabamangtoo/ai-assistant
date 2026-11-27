@@ -177,7 +177,7 @@
 | PLT-001 | Installable PWA (manifest, service worker, HTTPS) on Android Chrome | P0 | app/ + android/ | Day 1 (2026-11-27) | tests/pwa.test.mjs; browser: SW activated, 11 files cached | **IN PROGRESS** | Install on phone needs HTTPS hosting (Day 2) |
 | PLT-002 | Responsive UI for phone, tablet, desktop | P0 | app/ + android/ | Day 1 (2026-11-27) | Browser at 375px and desktop width: no horizontal overflow | **IN PROGRESS** | Shell only; 768px tablet not yet checked |
 | PLT-003 | Native Android companion app for capabilities browsers cannot provide | P1 | app/ + android/ | Day 8 (2026-12-04) | — | **NOT STARTED** |  |
-| PLT-004 | Windows support (PWA + optional local hub) | P0 | app/ + android/ | Day 14 (2026-12-10) | Runs in Chromium on this Windows PC | **IN PROGRESS** | Install in owner's Chrome/Edge not yet tested |
+| PLT-004 | Windows support (PWA + optional local hub) | P0 | app/ + android/ | Day 14 (2026-12-10) | Owner opened it in Chrome 158 on Windows; capability report received | **IN PROGRESS** | Installing the app from Chrome not yet tested |
 | PLT-005 | iPhone / iPad support (PWA in Safari) | P2 | app/ + android/ | Day 14 (2026-12-10) | — | **NOT STARTED** |  |
 | PLT-006 | macOS support (PWA) | P2 | app/ + android/ | Day 14 (2026-12-10) | — | **NOT STARTED** |  |
 | PLT-007 | Native iOS app pathway documented | P2 | app/ + android/ | Day 14 (2026-12-10) | — | **NOT STARTED** |  |

@@ -1,6 +1,41 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectCapabilities, buildReport, summarizeEnvironment } from '../app/src/core/capabilities.js';
+import { detectCapabilities, buildReport, summarizeEnvironment, checkWebGPUAdapter, voiceLanguageSummary } from '../app/src/core/capabilities.js';
+
+test('WebGPU: API present but no adapter is reported as NOT usable', async () => {
+  const r = await checkWebGPUAdapter({ navigator: { gpu: { requestAdapter: async () => null } } });
+  assert.equal(r.available, false);
+  assert.match(r.detail, /No GPU adapter/);
+});
+
+test('WebGPU: real adapter is reported with its details', async () => {
+  const adapter = { info: { vendor: 'intel', architecture: 'gen-7' }, limits: { maxBufferSize: 256 * 1048576 } };
+  const r = await checkWebGPUAdapter({ navigator: { gpu: { requestAdapter: async () => adapter } } });
+  assert.equal(r.available, true);
+  assert.match(r.detail, /intel \/ gen-7, maxBuffer 256 MB/);
+});
+
+test('WebGPU: missing API, errors and hangs are handled', async () => {
+  assert.equal((await checkWebGPUAdapter({})).available, false);
+  const err = await checkWebGPUAdapter({ navigator: { gpu: { requestAdapter: async () => { throw new Error('boom'); } } } });
+  assert.match(err.detail, /boom/);
+  const hang = await checkWebGPUAdapter({ navigator: { gpu: { requestAdapter: () => new Promise(() => {}) } } }, 20);
+  assert.match(hang.detail, /timed out/);
+});
+
+test('voice summary splits project languages into offline and online voices', () => {
+  const voices = [
+    { name: 'Microsoft Zira', lang: 'en-US', localService: true },
+    { name: 'Google हिन्दी', lang: 'hi-IN', localService: false },
+    { name: 'Urdu Voice', lang: 'ur_PK', localService: true },
+  ];
+  const s = Object.fromEntries(voiceLanguageSummary(voices).map((l) => [l.code, l]));
+  assert.deepEqual(s.en.offline, ['Microsoft Zira']);
+  assert.deepEqual(s.hi.online, ['Google हिन्दी']);
+  assert.deepEqual(s.ur.offline, ['Urdu Voice']);
+  assert.equal(s.ar.offline.length + s.ar.online.length, 0);
+  assert.equal(s.pa.offline.length + s.pa.online.length, 0);
+});
 
 const byId = (caps) => Object.fromEntries(caps.map((c) => [c.id, c]));
 
