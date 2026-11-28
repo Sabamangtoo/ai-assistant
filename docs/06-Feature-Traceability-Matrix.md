@@ -8,9 +8,10 @@
 
 | Status | Count |
 |---|---|
-| NOT STARTED | 161 |
-| IN PROGRESS | 7 |
+| NOT STARTED | 144 |
+| IN PROGRESS | 17 |
 | IMPLEMENTED | 1 |
+| TESTED | 7 |
 | VERIFIED | 1 |
 | **Total** | **170** |
 
@@ -27,7 +28,7 @@
 | VOI-007 | Speech interruption / barge-in: user can talk over the assistant to stop it | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-008 | Voice activity detection (VAD): detect start/end of user speech | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-009 | Adjustable voice speed and voice selection | P0 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
-| VOI-010 | Speech generation (text-to-speech) | P0 | app/src/voice | Day 4 (2026-11-30) | tests/voices.test.mjs; PC + phone speech tests | **IN PROGRESS** | Phone: English + Hindi test sentences spoke offline (28 Nov). Assistant replies not built yet (Day 4) |
+| VOI-010 | Speech generation (text-to-speech) | P0 | app/src/voice | Day 4 (2026-11-30) | tests/voices.test.mjs; owner heard English + Hindi test sentences on phone (offline voices) | **IN PROGRESS** | Assistant replies not built yet (Day 4) |
 | VOI-011 | Multilingual speech recognition | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-012 | Multilingual speech generation (English, Urdu, Arabic, Hindi, Punjabi and others the device supports) | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-013 | Automatic language detection and switching | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
@@ -50,15 +51,15 @@
 | AI-013 | Offline operation for supported tasks | P1 | app/src/ai | Day 3 (2026-11-29) | — | **NOT STARTED** |  |
 | AI-014 | No dependence on a single AI provider | P0 | app/src/ai | Day 3 (2026-11-29) | — | **NOT STARTED** |  |
 | AUT-001 | Understand a request and break it into steps (plan) | P1 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| AUT-002 | Use only authorised tools (tool registry with permissions) | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
+| AUT-002 | Use only authorised tools (tool registry with permissions) | P0 | app/src/automation | Day 7 (2026-12-03) | tests/core.test.mjs — tool registry with permissions | **IN PROGRESS** | Planner/executor Day 7 |
 | AUT-003 | Execute multi-step tasks | P1 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
 | AUT-004 | Verify results after each step | P1 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
 | AUT-005 | Report success or failure clearly | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| AUT-006 | Confirmation before sending important messages or emails | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| AUT-007 | Confirmation before deleting files or data | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| AUT-008 | Confirmation before payments — the assistant never completes payments itself | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| AUT-009 | Confirmation before sharing private information | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| AUT-010 | Confirmation before other sensitive or irreversible actions (calls, settings changes, posting) | P0 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
+| AUT-006 | Confirmation before sending important messages or emails | P0 | app/src/automation | Day 7 (2026-12-03) | Gate enforced for category send (tests) | **IN PROGRESS** | No sending tools exist yet |
+| AUT-007 | Confirmation before deleting files or data | P0 | app/src/automation | Day 7 (2026-12-03) | Gate enforced for category delete; used by Clear log | **IN PROGRESS** |  |
+| AUT-008 | Confirmation before payments — the assistant never completes payments itself | P0 | app/src/automation | Day 7 (2026-12-03) | Payment tools refused at registration (tests) | **IN PROGRESS** |  |
+| AUT-009 | Confirmation before sharing private information | P0 | app/src/automation | Day 7 (2026-12-03) | Gate enforced for category share (tests) | **IN PROGRESS** |  |
+| AUT-010 | Confirmation before other sensitive or irreversible actions (calls, settings changes, posting) | P0 | app/src/automation | Day 7 (2026-12-03) | All sensitive categories enforced (tests) | **IN PROGRESS** |  |
 | AUT-011 | Safe stop and undo where possible | P1 | app/src/automation | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
 | DEV-001 | Open applications | P1 | android/ + hub/ + app/src/bridges | Day 8 (2026-12-04) | — | **NOT STARTED** |  |
 | DEV-002 | Control applications (in-app actions) | P2 | android/ + hub/ + app/src/bridges | Day 13 (2026-12-09) | — | **NOT STARTED** |  |
@@ -112,7 +113,7 @@
 | MEM-004 | Learn user routines and patterns (on-device analysis) | P2 | app/src/data (memory) | Day 13 (2026-12-09) | — | **NOT STARTED** |  |
 | MEM-005 | Suggest useful automations | P2 | app/src/data (memory) | Day 13 (2026-12-09) | — | **NOT STARTED** |  |
 | MEM-006 | Inspect, edit and delete stored data | P0 | app/src/data (memory) | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
-| MEM-007 | Separate personal, business and health data (data domains) | P0 | app/src/data (memory) | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
+| MEM-007 | Separate personal, business and health data (data domains) | P0 | app/src/data (memory) | Day 6 (2026-12-02) | Every record has a domain; health always encrypted (tests) | **IN PROGRESS** | AI-context filtering Day 3/6 |
 | PRO-001 | Morning briefing | P1 | app/src/core/scheduler | Day 13 (2026-12-09) | — | **NOT STARTED** |  |
 | PRO-002 | Evening briefing / review | P1 | app/src/core/scheduler | Day 13 (2026-12-09) | — | **NOT STARTED** |  |
 | PRO-003 | Meeting and deadline alerts | P1 | app/src/core/scheduler | Day 13 (2026-12-09) | — | **NOT STARTED** |  |
@@ -162,29 +163,29 @@
 | INT-023 | ChatGPT | P2 | app/src/integrations | Day 14 (2026-12-10) | — | **NOT STARTED** |  |
 | INT-024 | Gemini | P0 | app/src/integrations | Day 3 (2026-11-29) | — | **NOT STARTED** |  |
 | INT-025 | Other open-source AI models | P0 | app/src/integrations | Day 3 (2026-11-29) | — | **NOT STARTED** |  |
-| SEC-001 | Local-first data storage | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
-| SEC-002 | Encryption of sensitive information (at rest and in sync/backups) | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
-| SEC-003 | Confirmation framework for sensitive actions | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
-| SEC-004 | Permission management (per tool, per integration, per data domain) | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
-| SEC-005 | Secure authentication (app lock) | P1 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
-| SEC-006 | Secure storage of third-party credentials (OAuth tokens, API keys) — never hardcoded, never in Git | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
-| SEC-007 | Activity and error logs (local, viewable, exportable) | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
+| SEC-001 | Local-first data storage | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | All data in IndexedDB on device; no account or server used | **TESTED** |  |
+| SEC-002 | Encryption of sensitive information (at rest and in sync/backups) | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | tests/data.test.mjs (ciphertext at rest, tamper, wrong key); browser self-test 5/5 | **TESTED** | PBKDF2 600k: setup 2.1 s, unlock 1.6 s on owner's PC. Phone self-test pending |
+| SEC-003 | Confirmation framework for sensitive actions | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | tests/core.test.mjs (no bypass, strict yes only); browser: dialog Cancel/Yes | **TESTED** | Cancel focused by default |
+| SEC-004 | Permission management (per tool, per integration, per data domain) | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | tests/core.test.mjs; browser: revoking blocks action immediately | **TESTED** | Only 1 real permission exists so far |
+| SEC-005 | Secure authentication (app lock) | P1 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | Browser: passphrase setup, lock, wrong passphrase refused, unlock | **IN PROGRESS** | 5-min auto-lock implemented but not timed in a test; fingerprint (WebAuthn) unlock CARRIED FORWARD to Day 6 |
+| SEC-006 | Secure storage of third-party credentials (OAuth tokens, API keys) — never hardcoded, never in Git | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | tests/security.test.mjs scans every Git file for keys; secrets stored encrypted (tests/data.test.mjs) | **TESTED** | No screen for entering API keys yet (Day 3) |
+| SEC-007 | Activity and error logs (local, viewable, exportable) | P0 | app/src/core + app/src/data/crypto | Day 2 (2026-11-28) | tests/core.test.mjs (field whitelist, trim, clear recorded); browser: log view, clear | **TESTED** | Export button not clicked in browser test (download) |
 | SEC-008 | Data export and deletion | P0 | app/src/core + app/src/data/crypto | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
 | SEC-009 | Secure backups | P0 | app/src/core + app/src/data/crypto | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
 | SEC-010 | Minimal external data sharing (send only what a request needs; show what is sent) | P0 | app/src/core + app/src/data/crypto | Day 3 (2026-11-29) | — | **NOT STARTED** |  |
-| SEC-011 | Protection against unauthorised automation (prompt-injection defence, allow-lists, rate limits) | P0 | app/src/core + app/src/data/crypto | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
-| SEC-012 | Safe recovery after errors (crash-safe writes, plan resumption, backup restore) | P1 | app/src/core + app/src/data/crypto | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
+| SEC-011 | Protection against unauthorised automation (prompt-injection defence, allow-lists, rate limits) | P0 | app/src/core + app/src/data/crypto | Day 7 (2026-12-03) | Untrusted-source requests always need confirmation (tests) | **IN PROGRESS** | Full injection test Day 7 |
+| SEC-012 | Safe recovery after errors (crash-safe writes, plan resumption, backup restore) | P1 | app/src/core + app/src/data/crypto | Day 6 (2026-12-02) | Each database write is one transaction | **IN PROGRESS** | Backup/restore Day 6 |
 | SEC-013 | Reliable synchronisation (idempotent, retry, no data loss) | P1 | app/src/core + app/src/data/crypto | Day 10 (2026-12-06) | — | **NOT STARTED** |  |
 | PLT-001 | Installable PWA (manifest, service worker, HTTPS) on Android Chrome | P0 | app/ + android/ | Day 1 (2026-11-27) | tests/pwa.test.mjs; owner installed it on the realme phone, runs full-screen (28 Nov) | **VERIFIED** | Live at https://sabamangtoo.github.io/ai-assistant/ |
-| PLT-002 | Responsive UI for phone, tablet, desktop | P0 | app/ + android/ | Day 1 (2026-11-27) | Browser at 375px and desktop width: no horizontal overflow | **IN PROGRESS** | Shell only; 768px tablet not yet checked |
+| PLT-002 | Responsive UI for phone, tablet, desktop | P0 | app/ + android/ | Day 1 (2026-11-27) | Browser at 375px and desktop width: no horizontal overflow | **IN PROGRESS** | 768px tablet not yet checked |
 | PLT-003 | Native Android companion app for capabilities browsers cannot provide | P1 | app/ + android/ | Day 8 (2026-12-04) | — | **NOT STARTED** |  |
 | PLT-004 | Windows support (PWA + optional local hub) | P0 | app/ + android/ | Day 14 (2026-12-10) | Owner opened it in Chrome 158 on Windows; capability report received | **IN PROGRESS** | Installing the app from Chrome not yet tested |
 | PLT-005 | iPhone / iPad support (PWA in Safari) | P2 | app/ + android/ | Day 14 (2026-12-10) | — | **NOT STARTED** |  |
 | PLT-006 | macOS support (PWA) | P2 | app/ + android/ | Day 14 (2026-12-10) | — | **NOT STARTED** |  |
 | PLT-007 | Native iOS app pathway documented | P2 | app/ + android/ | Day 14 (2026-12-10) | — | **NOT STARTED** |  |
-| OFF-001 | Offline app shell and offline data | P0 | app/sw.js | Day 1 (2026-11-27) | Server stopped → page reloads from service-worker cache | **IN PROGRESS** | Shell offline works; no local data yet |
-| DATA-001 | Local database layer (IndexedDB) with schema versioning and migrations | P0 | app/src/data | Day 2 (2026-11-28) | — | **NOT STARTED** |  |
+| OFF-001 | Offline app shell and offline data | P0 | app/sw.js | Day 1 (2026-11-27) | Server stopped → page reloads from service-worker cache | **IN PROGRESS** | Shell offline works; local data now stored, offline data test pending |
+| DATA-001 | Local database layer (IndexedDB) with schema versioning and migrations | P0 | app/src/data | Day 2 (2026-11-28) | tests/data.test.mjs (persistence after reopen, v1→v2 migration); browser self-test | **TESTED** | Phone self-test pending → VERIFIED |
 | NOT-001 | Notification and scheduling system | P0 | app/src/core/scheduler + android/ | Day 5 (2026-12-01) | — | **NOT STARTED** |  |
-| UX-001 | No fake features: unavailable features shown as "Not available yet" with reason | P0 | app/src/ui | Day 1 (2026-11-27) | Manual review of Day 1 shell | **IN PROGRESS** | Only real controls; planned features labelled 'Not available yet' |
-| GOV-001 | Zero-cost: no paid dependency is mandatory | P0 | docs/ + repo | Day 1 (2026-11-27) | package.json: 0 dependencies | **IN PROGRESS** |  |
-| GOV-002 | Documentation, version control and backups maintained | P0 | docs/ + repo | Day 1 (2026-11-27) | Git repo + first commit | **IN PROGRESS** | Backed up to GitHub; tests run on every upload |
+| UX-001 | No fake features: unavailable features shown as "Not available yet" with reason | P0 | app/src/ui | Day 1 (2026-11-27) | Manual review of Day 1–2 screens | **IN PROGRESS** | Only real controls; planned features labelled 'Not available yet' |
+| GOV-001 | Zero-cost: no paid dependency is mandatory | P0 | docs/ + repo | Day 1 (2026-11-27) | package.json: 0 runtime dependencies, 1 test-only (fake-indexeddb) | **IN PROGRESS** |  |
+| GOV-002 | Documentation, version control and backups maintained | P0 | docs/ + repo | Day 1 (2026-11-27) | Git + GitHub; tests run on every upload | **IN PROGRESS** |  |
