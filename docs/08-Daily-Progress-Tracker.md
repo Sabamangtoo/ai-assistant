@@ -19,9 +19,11 @@ Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED �
 - Tests: `npm test` → **32 passed, 0 failed**.
 - Browser check on PC: "Speak English test" → worked, using Microsoft David (offline). No console errors.
 
-### Waiting on owner
-- Phone: tap "Speak English test" and "Speak Hindi test", then copy the report.
-- Phone: install test (⋮ → Install app) — not reported yet.
+### Phone re-test (owner, 04:20 UTC)
+- App **installed** and running full-screen from the home screen (`standalone: true`) → **PLT-001 VERIFIED**.
+- "Speak English test" → spoke with "English United States" (offline). "Speak Hindi test" → spoke with "Hindi India" (offline). Both started and finished.
+- Voice list now shows **80 offline voices**: the first report's 0 was the voices loading late, which the patient loader fixed. Includes 2 Urdu and 1 Punjabi (Gurmukhi) voice; no Arabic voice.
+- Whether the owner actually heard both sentences: to confirm.
 
 ---
 

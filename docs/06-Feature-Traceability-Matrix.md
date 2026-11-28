@@ -9,8 +9,9 @@
 | Status | Count |
 |---|---|
 | NOT STARTED | 161 |
-| IN PROGRESS | 8 |
+| IN PROGRESS | 7 |
 | IMPLEMENTED | 1 |
+| VERIFIED | 1 |
 | **Total** | **170** |
 
 ## Matrix
@@ -26,7 +27,7 @@
 | VOI-007 | Speech interruption / barge-in: user can talk over the assistant to stop it | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-008 | Voice activity detection (VAD): detect start/end of user speech | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-009 | Adjustable voice speed and voice selection | P0 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
-| VOI-010 | Speech generation (text-to-speech) | P0 | app/src/voice | Day 4 (2026-11-30) | tests/voices.test.mjs; PC: English test spoke via Microsoft David | **IN PROGRESS** | Phone lists 0 voices — speech test on phone pending |
+| VOI-010 | Speech generation (text-to-speech) | P0 | app/src/voice | Day 4 (2026-11-30) | tests/voices.test.mjs; PC + phone speech tests | **IN PROGRESS** | Phone: English + Hindi test sentences spoke offline (28 Nov). Assistant replies not built yet (Day 4) |
 | VOI-011 | Multilingual speech recognition | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-012 | Multilingual speech generation (English, Urdu, Arabic, Hindi, Punjabi and others the device supports) | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-013 | Automatic language detection and switching | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
@@ -174,7 +175,7 @@
 | SEC-011 | Protection against unauthorised automation (prompt-injection defence, allow-lists, rate limits) | P0 | app/src/core + app/src/data/crypto | Day 7 (2026-12-03) | — | **NOT STARTED** |  |
 | SEC-012 | Safe recovery after errors (crash-safe writes, plan resumption, backup restore) | P1 | app/src/core + app/src/data/crypto | Day 6 (2026-12-02) | — | **NOT STARTED** |  |
 | SEC-013 | Reliable synchronisation (idempotent, retry, no data loss) | P1 | app/src/core + app/src/data/crypto | Day 10 (2026-12-06) | — | **NOT STARTED** |  |
-| PLT-001 | Installable PWA (manifest, service worker, HTTPS) on Android Chrome | P0 | app/ + android/ | Day 1 (2026-11-27) | tests/pwa.test.mjs; live at https://sabamangtoo.github.io/ai-assistant/ (HTTPS, SW activated) | **IN PROGRESS** | Install on the phone not yet tested |
+| PLT-001 | Installable PWA (manifest, service worker, HTTPS) on Android Chrome | P0 | app/ + android/ | Day 1 (2026-11-27) | tests/pwa.test.mjs; owner installed it on the realme phone, runs full-screen (28 Nov) | **VERIFIED** | Live at https://sabamangtoo.github.io/ai-assistant/ |
 | PLT-002 | Responsive UI for phone, tablet, desktop | P0 | app/ + android/ | Day 1 (2026-11-27) | Browser at 375px and desktop width: no horizontal overflow | **IN PROGRESS** | Shell only; 768px tablet not yet checked |
 | PLT-003 | Native Android companion app for capabilities browsers cannot provide | P1 | app/ + android/ | Day 8 (2026-12-04) | — | **NOT STARTED** |  |
 | PLT-004 | Windows support (PWA + optional local hub) | P0 | app/ + android/ | Day 14 (2026-12-10) | Owner opened it in Chrome 158 on Windows; capability report received | **IN PROGRESS** | Installing the app from Chrome not yet tested |

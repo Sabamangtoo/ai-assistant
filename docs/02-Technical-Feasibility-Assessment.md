@@ -95,7 +95,8 @@ Version 0.1 · 27 Nov 2026 · Codes (FF, FL, NA, EA, HW, NF) as defined in `01-C
 | Storage | 128 GB total, **only ~6 GB free** | Biggest phone risk: little room for offline speech models (Vosk), app data and the browser's storage quota. Owner should free space before Day 8 |
 | WebGPU | **Measured 28 Nov: API present, no usable GPU adapter** | In-browser AI models are not possible on the phone, as expected |
 | Browser features (Chrome 158, measured 28 Nov) | **All 18 checked features available**, including Contact Picker, Web Share, notifications, speech recognition, fingerprint (WebAuthn) | Good PWA platform. Note: Chrome reports "Android 10" in its user-agent text on purpose (privacy reduction); the real version is 11 |
-| Speech voices | **0 voices listed** | Android Chrome often lists no voices until speech has been used, or the phone's text-to-speech engine may be missing. Diagnosis with the "Speak test" buttons pending (VOI-010) |
+| Speech voices | First check: 0 listed (voices load late on Android). After the patient loader + speech test: **80 voices, all offline** | English and Hindi test sentences **spoke offline** (28 Nov). Offline **Urdu** (ur_PK, ur_IN) and **Punjabi** (pa_IN, Gurmukhi script) voices exist on the phone → Phase 2 Urdu/Punjabi spoken replies are feasible on the phone. Punjabi voice is Indian Gurmukhi; Pakistani Shahmukhi text may not be read correctly — to test in Phase 2. **No Arabic voice** |
+| Installed app (PWA) | Installed and running full-screen (`standalone: true`, 28 Nov) | PLT-001 verified on the owner's phone |
 
 **Conclusion for AI:** neither device can run AI models in the browser. Plan: free online AI services as the main source; Ollama on the PC as the offline fallback when the PC is on; when fully offline on the phone, the non-AI features (tasks, notes, habits, reminders, spoken replies) keep working.
 
