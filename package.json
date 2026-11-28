@@ -5,13 +5,16 @@
   "description": "Local-first, privacy-first personal and business AI assistant (PWA + Android companion + Windows hub).",
   "type": "module",
   "license": "UNLICENSED",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "icons": "node scripts/gen-icons.mjs",
     "docs:trace": "node scripts/gen-traceability.mjs"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "devDependencies": {
+    "fake-indexeddb": "6.2.8"
+  }
 }

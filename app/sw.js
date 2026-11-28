@@ -1,7 +1,7 @@
 // Service worker: makes the app shell available offline.
 // Strategy: network-first for our own files (always fresh when online),
 // falling back to the cache when offline. Requests to other sites are not touched.
-const CACHE = 'assistant-shell-v2';
+const CACHE = 'assistant-shell-v3';
 const SHELL = [
   './',
   './index.html',
@@ -10,6 +10,18 @@ const SHELL = [
   './config/app-config.js',
   './src/main.js',
   './src/core/capabilities.js',
+  './src/core/context.js',
+  './src/core/log.js',
+  './src/core/permissions.js',
+  './src/core/tools.js',
+  './src/data/crypto.js',
+  './src/data/db.js',
+  './src/data/repository.js',
+  './src/data/self-test.js',
+  './src/data/vault.js',
+  './src/ui/confirm.js',
+  './src/ui/dom.js',
+  './src/ui/settings.js',
   './src/ui/views.js',
   './src/voice/voices.js',
   './icons/icon-192.png',

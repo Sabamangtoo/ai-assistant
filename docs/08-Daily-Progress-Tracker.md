@@ -23,7 +23,40 @@ Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED �
 - App **installed** and running full-screen from the home screen (`standalone: true`) → **PLT-001 VERIFIED**.
 - "Speak English test" → spoke with "English United States" (offline). "Speak Hindi test" → spoke with "Hindi India" (offline). Both started and finished.
 - Voice list now shows **80 offline voices**: the first report's 0 was the voices loading late, which the patient loader fixed. Includes 2 Urdu and 1 Punjabi (Gurmukhi) voice; no Arabic voice.
-- Whether the owner actually heard both sentences: to confirm.
+- Owner confirmed hearing both sentences.
+
+### Day 2 build — data, encryption, safety
+
+| Task | Req | Status | Evidence |
+|---|---|---|---|
+| Local database with versioned migrations | DATA-001 | TESTED | `app/src/data/db.js`; tests: reopen persistence, v1→v2 upgrade keeps data |
+| Encryption (AES-GCM-256, PBKDF2 600k) + passphrase vault | SEC-002 | TESTED | `crypto.js`, `vault.js`; tests: ciphertext at rest, tamper detected, wrong passphrase refused, change passphrase keeps data |
+| Records repository with data domains | MEM-007, SEC-001 | TESTED / IN PROGRESS | `repository.js`; health + memories + messages + secrets always encrypted; refused when locked |
+| Encrypted secret storage + repository secret scan | SEC-006 | TESTED | `setSecret/getSecret`; `tests/security.test.mjs` scans all Git files |
+| Activity & error log | SEC-007 | TESTED | `core/log.js`: only whitelisted short fields; clearing is itself logged |
+| Permission manager | SEC-004 | TESTED | `core/permissions.js`; revoke blocks immediately |
+| Tool registry + confirmation gate | SEC-003, AUT-002, AUT-006..010, SEC-011 | TESTED (gate) | `core/tools.js`: payments refused, sensitive categories enforced, only `true` counts as yes, untrusted sources always confirmed, registry frozen |
+| App lock | SEC-005 | IN PROGRESS | Passphrase lock + 5-min auto-lock. Fingerprint unlock **CARRIED FORWARD** to Day 6 |
+| Settings screen + storage self-test | — | TESTED | Browser test below |
+
+**Tests:** `npm test` → **63 passed, 0 failed** (14 data, 12 core, 5 security, 8 voices, 7 pwa, 7 docs, 6 capabilities, 4 server).
+
+**Browser test (Claude browser pane, localhost, this PC):**
+- Passphrase setup: 2.1 s. Unlock: 1.6 s. The delay is deliberate, because PBKDF2 with 600,000 rounds makes guessing slow.
+- Storage self-test: 5/5 pass (save/read, stored, encrypted at rest, tampering detected, test data removed).
+- Lock → wrong passphrase → "Wrong passphrase", stays locked → correct passphrase unlocks.
+- Clear log: confirmation dialog shows action, target and "cannot be undone"; **Cancel focused by default**; Cancel deletes nothing; Yes clears and records it.
+- Permission switched off → Clear log blocked before any dialog, with a readable message.
+- Reload → vault locked again (key is only kept in memory). New offline cache has 24 files; old cache removed. No console errors.
+- **Not tested:** the 5-minute auto-lock timing, Export log download, phone layout of the new screens and dialog, phone self-test speed.
+
+### Problems
+- The "permission off" message showed an internal ID — fixed to show the permission's name (test added).
+- `fake-indexeddb` added as a **test-only** dependency (doc 04 §3); CI now runs `npm ci` first.
+
+### Carried forward
+- Fingerprint unlock (SEC-005) → Day 6.
+- Phone run of the storage self-test and Settings screens (to reach VERIFIED).
 
 ---
 

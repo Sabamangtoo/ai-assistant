@@ -1,6 +1,4 @@
 ﻿# app/src/data
 
-**Status: NOT STARTED.** This folder is a placeholder so the structure is visible.
-
-Local database (IndexedDB), repositories per data domain, WebCrypto encryption, sync engine. Planned Day 2 and Day 6. Requirements: DATA-001, SEC-*, SYN-*, MEM-*, KNW-*.
+**Status: IN PROGRESS (Day 2).** `db.js` IndexedDB wrapper with migrations · `crypto.js` WebCrypto AES-GCM + PBKDF2 · `vault.js` passphrase vault · `repository.js` records with data domains and encryption rules · `self-test.js` on-device storage check. Sync engine planned Day 10.
 

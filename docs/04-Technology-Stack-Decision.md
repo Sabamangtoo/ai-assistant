@@ -104,6 +104,13 @@ Requires (Day 8): Android Studio (free), JDK 17 (bundled with Android Studio), ~
 | Sync storage | User's Google Drive `appDataFolder`, end-to-end encrypted | Free | Needs Google sign-in |
 | Version control | Git (installed) + GitHub (free account) | Free | — |
 
-## 3. Dependencies added on Day 1
+## 3. Dependency register
 
-**None.** `package.json` has zero runtime and zero dev dependencies. Every future dependency must be recorded here with license and reason before it is added.
+Every dependency must be recorded here with license and reason before it is added.
+
+| Added | Package | Version | Type | License | Reason | Ships in the app? |
+|---|---|---|---|---|---|---|
+| Day 1 | — | — | — | — | Zero dependencies | — |
+| Day 2 (28 Nov) | `fake-indexeddb` | 6.2.8 (exact) | dev / test only | Apache-2.0 | Runs the real database code in Node tests (Node has no IndexedDB). Has no sub-dependencies | **No** |
+
+The app itself still has **zero runtime dependencies**.

@@ -4,16 +4,8 @@ import { APP_CONFIG } from '../../config/app-config.js';
 import { detectCapabilities, buildReport, checkWebGPUAdapter, voiceLanguageSummary } from '../core/capabilities.js';
 import { loadVoices, speakTest } from '../voice/voices.js';
 
-/** Tiny element builder: h('p', {class:'x'}, 'text', childEl) */
-export function h(tag, attrs = {}, ...children) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
-    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : String(v));
-  }
-  for (const c of children.flat()) if (c != null) el.append(c instanceof Node ? c : String(c));
-  return el;
-}
+import { h } from './dom.js';
+import { settings } from './settings.js';
 
 const SPEECH_TESTS = [
   { lang: 'en-US', label: 'English', text: 'Hello, I am your assistant. Speech is working.' },
@@ -27,13 +19,14 @@ function home(root) {
     h('section', { class: 'card' },
       h('h2', {}, 'What works today'),
       h('ul', {},
-        h('li', {}, 'Installable app shell that opens offline after the first visit.'),
-        h('li', {}, 'Capability Check — shows exactly which assistant features this device and browser can support.'),
+        h('li', {}, 'Installable app that opens offline after the first visit.'),
+        h('li', {}, 'Capability Check — shows which assistant features this device supports, and tests spoken replies.'),
+        h('li', {}, 'Settings — passphrase encryption, permissions, storage self-test and activity log.'),
       ),
     ),
     h('section', { class: 'card muted' },
       h('h2', {}, 'Not available yet'),
-      h('p', {}, 'Chat, voice, tasks, reminders, memory, integrations and automation are planned and will appear here only when they actually work. See About & Status.'),
+      h('p', {}, 'Chat, voice conversation, tasks, reminders, memory, integrations and automation are planned and will appear here only when they actually work. See About & Status.'),
     ),
     h('a', { class: 'button', href: '#/capabilities' }, 'Run Capability Check'),
   );
@@ -163,7 +156,7 @@ function about(root) {
       h('dl', {},
         h('dt', {}, 'Version'), h('dd', {}, APP_CONFIG.version),
         h('dt', {}, 'Build'), h('dd', {}, APP_CONFIG.buildDay),
-        h('dt', {}, 'Your data'), h('dd', {}, 'Nothing is stored or sent anywhere yet. When storage arrives it will be on this device first, encrypted.'),
+        h('dt', {}, 'Your data'), h('dd', {}, 'Stored only on this device. Nothing is sent anywhere. Health data, memories, messages and keys are always encrypted with your passphrase.'),
       )),
     h('section', { class: 'card' },
       h('h2', {}, 'Where to see progress'),
@@ -172,4 +165,4 @@ function about(root) {
   );
 }
 
-export const views = { home, capabilities, about };
+export const views = { home, capabilities, settings, about };
