@@ -6,5 +6,6 @@
   "OFF-001": { "status": "IN PROGRESS", "test": "Server stopped → page reloads from service-worker cache", "note": "Shell offline works; no local data yet" },
   "UX-001": { "status": "IN PROGRESS", "test": "Manual review of Day 1 shell", "note": "Only real controls; planned features labelled 'Not available yet'" },
   "GOV-001": { "status": "IN PROGRESS", "test": "package.json: 0 dependencies", "note": "" },
-  "GOV-002": { "status": "IN PROGRESS", "test": "Git repo + first commit", "note": "Backed up to GitHub; tests run on every upload" }
+  "GOV-002": { "status": "IN PROGRESS", "test": "Git repo + first commit", "note": "Backed up to GitHub; tests run on every upload" },
+  "VOI-010": { "status": "IN PROGRESS", "test": "tests/voices.test.mjs; PC: English test spoke via Microsoft David", "note": "Phone lists 0 voices — speech test on phone pending" }
 }

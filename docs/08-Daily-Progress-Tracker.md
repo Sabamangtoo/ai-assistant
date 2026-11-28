@@ -4,6 +4,27 @@ Status labels: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED �
 
 ---
 
+## Day 2 — 28 Nov 2026 (in progress)
+
+### Phone capability report (owner, Chrome 158 on realme RMX2101, 04:05 UTC)
+- Opened from https://sabamangtoo.github.io/ai-assistant/ — HTTPS works on the phone.
+- 18 of 18 browser features available; WebGPU has no usable adapter.
+- **0 speech voices listed** for any language. Possible causes: Android Chrome only lists voices after first use, or the phone's text-to-speech engine is missing or disabled.
+
+### Changes
+- Voice loading now waits up to 5 s and re-checks (Android loads voices late).
+- New "Test spoken replies" buttons (English, Hindi): play a sentence and report whether speech really started and finished, and which voice was used. "Reload voice list" button.
+- First voice module file: `app/src/voice/voices.js` (voice choice, loading, speech test).
+- New test: every app JS/CSS file must be in the offline cache list.
+- Tests: `npm test` → **32 passed, 0 failed**.
+- Browser check on PC: "Speak English test" → worked, using Microsoft David (offline). No console errors.
+
+### Waiting on owner
+- Phone: tap "Speak English test" and "Speak Hindi test", then copy the report.
+- Phone: install test (⋮ → Install app) — not reported yet.
+
+---
+
 ## Day 1 — 27 Nov 2026 (planned for 23 Nov)
 
 ### Tasks

@@ -2,6 +2,7 @@
 // Elements are built with h() (textContent, never innerHTML) so device data cannot inject markup.
 import { APP_CONFIG } from '../../config/app-config.js';
 import { detectCapabilities, buildReport, checkWebGPUAdapter, voiceLanguageSummary } from '../core/capabilities.js';
+import { loadVoices, speakTest } from '../voice/voices.js';
 
 /** Tiny element builder: h('p', {class:'x'}, 'text', childEl) */
 export function h(tag, attrs = {}, ...children) {
@@ -14,18 +15,10 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
-/** speechSynthesis voices load asynchronously on some browsers. */
-function loadVoices(timeoutMs = 1500) {
-  const synth = window.speechSynthesis;
-  if (!synth) return Promise.resolve([]);
-  const now = synth.getVoices();
-  if (now.length) return Promise.resolve(now);
-  return new Promise((resolve) => {
-    const done = () => resolve(synth.getVoices());
-    synth.addEventListener('voiceschanged', done, { once: true });
-    setTimeout(done, timeoutMs);
-  });
-}
+const SPEECH_TESTS = [
+  { lang: 'en-US', label: 'English', text: 'Hello, I am your assistant. Speech is working.' },
+  { lang: 'hi-IN', label: 'Hindi', text: 'नमस्ते, मैं आपका सहायक हूँ। आवाज़ काम कर रही है।' },
+];
 
 function home(root) {
   root.append(
@@ -68,6 +61,9 @@ async function capabilities(root) {
   const voiceList = h('ul', { class: 'voices' }, h('li', {}, 'Loading voices…'));
   const langTable = h('div', { class: 'table-wrap' });
   const gpuMsg = h('p', {}, 'Checking for a usable GPU adapter…');
+  let voices = [];
+  let gpu = { available: false, detail: 'not checked yet' };
+  const speechResults = {};
 
   root.append(
     h('h1', {}, 'Capability Check'),
@@ -77,6 +73,24 @@ async function capabilities(root) {
       h('h2', {}, 'In-browser AI (WebGPU adapter)'),
       h('p', { class: 'hint' }, 'The API being present is not enough — a real GPU adapter is needed to run AI models in the browser (AI-002, AI-013).'),
       gpuMsg),
+    h('section', { class: 'card' },
+      h('h2', {}, 'Test spoken replies'),
+      h('p', { class: 'hint' }, 'Plays a short sentence and reports whether speech really started and finished (VOI-010). Turn your volume up.'),
+      SPEECH_TESTS.map((t) => {
+        const msg = h('span', { class: 'hint', role: 'status' });
+        return h('p', {},
+          h('button', { type: 'button', onclick: async (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            msg.textContent = 'Speaking…';
+            const r = await speakTest(window, t.text, t.lang, voices);
+            msg.replaceChildren(h('span', { class: `pill ${r.ok ? 'ok' : 'warn'}` }, r.ok ? 'Worked' : 'Failed'), ' ', r.detail);
+            speechResults[t.label] = `${r.ok ? 'YES' : 'NO '}  Speak ${t.label}: ${r.detail}`;
+            btn.disabled = false;
+            await refreshVoices();
+          } }, `Speak ${t.label} test`), ' ', msg);
+      }),
+      h('button', { type: 'button', onclick: () => refreshVoices() }, 'Reload voice list')),
     h('section', { class: 'card' },
       h('h2', {}, 'Spoken-reply voices for the project languages'),
       h('p', { class: 'hint' }, 'Needed for multilingual spoken replies (VOI-012). Offline = works without internet.'),
@@ -104,24 +118,30 @@ async function capabilities(root) {
       } }, 'Copy report'), ' ', copyMsg),
   );
 
-  const [voices, gpu] = await Promise.all([loadVoices(), checkWebGPUAdapter(window)]);
-  voiceList.replaceChildren(...(voices.length
-    ? voices.map((v) => h('li', {}, `${v.name} — ${v.lang}${v.localService ? ' (local)' : ''}`))
-    : [h('li', {}, 'No voices reported by this browser.')]));
+  async function refreshVoices() {
+    voices = await loadVoices(window.speechSynthesis);
+    voiceList.replaceChildren(...(voices.length
+      ? voices.map((v) => h('li', {}, `${v.name} — ${v.lang}${v.localService ? ' (local)' : ''}`))
+      : [h('li', {}, 'No voices reported by this browser. Try "Speak English test" — some phones only list voices after the first spoken sentence.')]));
+    const langs = voiceLanguageSummary(voices);
+    langTable.replaceChildren(h('table', {},
+      h('thead', {}, h('tr', {}, h('th', {}, 'Language'), h('th', {}, 'Offline voice'), h('th', {}, 'Online voice'))),
+      h('tbody', {}, langs.map((l) => h('tr', {},
+        h('td', {}, l.label),
+        h('td', {}, h('span', { class: `pill ${l.offline.length ? 'ok' : 'warn'}` }, l.offline.length ? l.offline.join(', ') : 'None')),
+        h('td', {}, h('span', { class: `pill ${l.online.length ? 'ok' : 'warn'}` }, l.online.length ? l.online.join(', ') : 'None')),
+      )))));
+    reportBox.value = buildReport(window, voices, new Date(), [
+      `${gpu.available ? 'YES' : 'NO '}  WebGPU adapter: ${gpu.detail}`,
+      ...Object.values(speechResults),
+      ...langs.map((l) => `Voice ${l.label}: offline=${l.offline.length} online=${l.online.length}`),
+    ]);
+  }
+
+  gpu = await checkWebGPUAdapter(window);
   gpuMsg.replaceChildren(
     h('span', { class: `pill ${gpu.available ? 'ok' : 'warn'}` }, gpu.available ? 'Adapter found' : 'No usable adapter'), ' ', gpu.detail);
-  const langs = voiceLanguageSummary(voices);
-  langTable.replaceChildren(h('table', {},
-    h('thead', {}, h('tr', {}, h('th', {}, 'Language'), h('th', {}, 'Offline voice'), h('th', {}, 'Online voice'))),
-    h('tbody', {}, langs.map((l) => h('tr', {},
-      h('td', {}, l.label),
-      h('td', {}, h('span', { class: `pill ${l.offline.length ? 'ok' : 'warn'}` }, l.offline.length ? l.offline.join(', ') : 'None')),
-      h('td', {}, h('span', { class: `pill ${l.online.length ? 'ok' : 'warn'}` }, l.online.length ? l.online.join(', ') : 'None')),
-    )))));
-  reportBox.value = buildReport(window, voices, new Date(), [
-    `${gpu.available ? 'YES' : 'NO '}  WebGPU adapter: ${gpu.detail}`,
-    ...langs.map((l) => `Voice ${l.label}: offline=${l.offline.length} online=${l.online.length}`),
-  ]);
+  await refreshVoices();
 
   if (navigator.serviceWorker) {
     const reg = await navigator.serviceWorker.getRegistration();

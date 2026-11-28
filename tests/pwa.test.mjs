@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { ROOT } from '../scripts/lib/requirements.mjs';
@@ -32,6 +32,15 @@ test('service worker is valid classic script and every pre-cached file exists', 
   for (const p of list) {
     const file = p === './' ? 'index.html' : p.replace(/^\.\//, '');
     assert.ok(existsSync(join(APP, file)), `pre-cached ${p} exists`);
+  }
+});
+
+test('every app JS/CSS file is in the service worker cache list (so it works offline)', () => {
+  const src = read('sw.js');
+  const walk = (dir) => readdirSync(join(APP, dir), { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]);
+  for (const f of [...walk('src'), ...walk('styles'), ...walk('config')].filter((p) => /\.(js|css)$/.test(p))) {
+    assert.ok(src.includes(`'./${f}'`), `${f} missing from SHELL in sw.js`);
   }
 });
 

@@ -8,9 +8,9 @@
 
 | Status | Count |
 |---|---|
-| NOT STARTED | 162 |
+| NOT STARTED | 161 |
+| IN PROGRESS | 8 |
 | IMPLEMENTED | 1 |
-| IN PROGRESS | 7 |
 | **Total** | **170** |
 
 ## Matrix
@@ -26,7 +26,7 @@
 | VOI-007 | Speech interruption / barge-in: user can talk over the assistant to stop it | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-008 | Voice activity detection (VAD): detect start/end of user speech | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-009 | Adjustable voice speed and voice selection | P0 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
-| VOI-010 | Speech generation (text-to-speech) | P0 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
+| VOI-010 | Speech generation (text-to-speech) | P0 | app/src/voice | Day 4 (2026-11-30) | tests/voices.test.mjs; PC: English test spoke via Microsoft David | **IN PROGRESS** | Phone lists 0 voices — speech test on phone pending |
 | VOI-011 | Multilingual speech recognition | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-012 | Multilingual speech generation (English, Urdu, Arabic, Hindi, Punjabi and others the device supports) | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
 | VOI-013 | Automatic language detection and switching | P1 | app/src/voice | Day 4 (2026-11-30) | — | **NOT STARTED** |  |
